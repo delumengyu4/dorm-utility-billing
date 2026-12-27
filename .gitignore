@@ -1,5 +1,6 @@
-# 编译产物
+# 编译产物（主程序 exe 例外保留，便于直接下载运行）
 *.exe
+!iot-store-gui.exe
 *.o
 *.obj
 *.a
