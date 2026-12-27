@@ -3697,16 +3697,17 @@ static void paint_login(HDC hdc)
     /* 持续循环的低频柔光扫描，两端渐隐，不刺眼 */
     sp = (double)((GetTickCount64() - g_login_t0) % ANIM_LOGIN_DUR) / (double)ANIM_LOGIN_DUR;
     fade = 1.0 - (sp > 0.5 ? (sp - 0.5) * 2.0 : (0.5 - sp) * 2.0);
+    /* fill_rect 内部已按 sx/sy 缩放，这里必须传设计坐标，避免双重缩放侵入右侧卡片 */
     sweep_y = 24.0 + (LOGIN_H - 48.0) * sp;
-    sy_pos = sy((int)(sweep_y + 0.5));
+    sy_pos = (int)(sweep_y + 0.5);
     for (i = 0; i < 4; i++) {
-        int off = i * sy(3);
+        int off = i * 3;
         double a = fade * (1.0 - i * 0.22) * 0.65;
         COLORREF c = lerp_color(RGB(235, 242, 255), RGB(168, 202, 250), a);
-        fill_rect(hdc, 0, sy_pos - off, sx(260), sy(2), c);
+        fill_rect(hdc, 0, sy_pos - off, 259, 2, c);
     }
     if (fade > 0.15) {
-        fill_rect(hdc, 0, sy_pos, sx(260), sy(1),
+        fill_rect(hdc, 0, sy_pos, 259, 1,
                   lerp_color(RGB(228, 236, 253), RGB(150, 190, 248), fade * 0.65));
     }
 
